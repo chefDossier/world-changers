@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  /* Arrière-plan et texte principal (Haut de gamme, très légèrement cassé) */
+  --background: #FCFBFA;
+  --foreground: #0D0D0D;
+
+  /* Charte Graphique World Changers & Co */
+  --brand-green: #00A859;       /* Le vert éclatant du logo */
+  --brand-green-dark: #007A40;  /* Vert plus sombre pour les hovers */
+  --brand-gold: #F9A825;        /* Touche d'or pour le prestige (rappel du logo) */
+  --brand-dark: #0D0D0D;        /* Noir institutionnel */
+  --brand-light: #FCFBFA;       /* Blanc crème */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  /* Injection des couleurs de marque pour pouvoir faire du bg-brand-green, text-brand-gold, etc. */
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+
+  /* Typographies */
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif; /* Pour nos grands titres de luxe */
+}
+
+/* On force le thème clair par défaut pour l'esthétique "Prestation & Propreté" du site */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================================
+   INJECTEUR DE DESIGN CRISTALLIN GLOBAL (SANS TOUCHER AU CODE TSX)
+   ========================================================================= */
+
+/* 1. On cible les conteneurs de cartes, hubs et sections principales */
+main section, 
+main form,
+main .group,
+main [class*="rounded-2xl"], 
+main [class*="rounded-xl"] {
+  position: relative !important;
+  background-color: rgba(252, 251, 250, 0.45) !important; /* Fond blanc cassé translucide */
+  backdrop-filter: blur(20px) saturate(140%) !important;    /* Effet frosted glass */
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  border: none !important;   /* Bordure blanche translucide */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01) !important;   /* Ombre presque invisible */
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 2. Effet de survol : Propagation douce du vert de la marque */
+main section ,
+main form,
+main .group,
+main [class*="rounded-2xl"], 
+main [class*="rounded-xl"] {
+  background-color: rgba(252, 251, 250, 0.65) !important; /* Devient légèrement plus opaque */
+  border-color: none !important; /* La bordure s'infuse de vert */
+  box-shadow: 0 10px 40px rgba(var(--brand-green-rgb, 16, 185, 129), 0.05) !important; /* Halo vert très doux en dessous */
+}
+
+/* 3. Neutralisation des fonds opaques natifs pour laisser passer le background */
+main .bg-white, main .bg-\[\#FCFBFA\] {
+  background-color: transparent !important;
+}
+
+/* 4. Ajustement cosmétique des icônes pour la visibilité (Propagation douce) */
+main .text-neutral-600, 
+main .text-brand-dark {
+  transition: color 0.4s ease !important;
+}
